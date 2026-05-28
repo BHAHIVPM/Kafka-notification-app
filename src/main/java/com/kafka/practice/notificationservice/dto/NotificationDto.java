@@ -4,6 +4,8 @@ import com.kafka.practice.notificationservice.entity.Notification;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public class NotificationDto {
@@ -38,5 +40,29 @@ public class NotificationDto {
         private String referenceType;
         private LocalDateTime createdAt;
         private LocalDateTime sentAt;
+    }
+
+    @Data
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class ResponseOrder {
+        private Long id;
+        private String customerId;
+        private String productId;
+        private Integer quantity;
+        private BigDecimal totalAmount;
+        public enum OrderStatus {
+            PENDING,
+            CONFIRMED,
+            PROCESSING,
+            SHIPPED,
+            DELIVERED,
+            CANCELLED
+        }
+        private String shippingAddress;
+        private String notes;
+        private LocalDateTime createdAt;
+        private LocalDateTime updatedAt;
     }
 }
